@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #080b0f;
+  --bg-secondary: #0d1117;
+  --bg-panel: #111720;
+  --bg-panel-alt: #0f1419;
+  --accent-cyan: #00e5ff;
+  --accent-green: #00ff88;
+  --accent-amber: #ffb300;
+  --accent-red: #ff3d5a;
+  --accent-purple: #b388ff;
+  --text-primary: #e8edf3;
+  --text-secondary: #6b7f96;
+  --text-muted: #3a4a5a;
+  --border: #1a2535;
+  --border-bright: #243044;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Mono font utility */
+.mono {
+  font-family: 'Space Mono', monospace;
+}
+
+/* Glow animations */
+@keyframes pulse-cyan {
+  0%, 100% { box-shadow: 0 0 8px 0px rgba(0,229,255,0.3); }
+  50% { box-shadow: 0 0 18px 2px rgba(0,229,255,0.5); }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 8px 0px rgba(0,255,136,0.3); }
+  50% { box-shadow: 0 0 18px 2px rgba(0,255,136,0.5); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes shimmer {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes level-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-pulse-cyan { animation: pulse-cyan 2s ease-in-out infinite; }
+.animate-pulse-green { animation: pulse-green 2s ease-in-out infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-shimmer { animation: shimmer 2s ease-in-out infinite; }
+.animate-blink { animation: blink-cursor 1s step-end infinite; }
+
+/* Panel glass effect */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Neon text */
+.text-neon-cyan {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px rgba(0,229,255,0.5);
+}
+
+.text-neon-green {
+  color: var(--accent-green);
+  text-shadow: 0 0 10px rgba(0,255,136,0.5);
+}
+
+.text-neon-red {
+  color: var(--accent-red);
+  text-shadow: 0 0 10px rgba(255,61,90,0.5);
+}
+
+/* Drop zone */
+.drop-zone-active {
+  border-color: var(--accent-cyan) !important;
+  background: rgba(0,229,255,0.04) !important;
+}
+
+/* Grid background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(26,37,53,0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,37,53,0.5) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Transport button */
+.btn-transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel-alt);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-transport:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(0,229,255,0.25);
+  transform: scale(1.05);
+}
+
+.btn-transport:active {
+  transform: scale(0.96);
+}
+
+.btn-transport.active {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: rgba(0,229,255,0.1);
+  animation: pulse-cyan 2s ease-in-out infinite;
+}
+
+/* Range input */
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 2px;
+  background: var(--border-bright);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 6px rgba(0,229,255,0.5);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+
+/* Lufs meter bar */
+.lufs-bar {
+  transition: height 0.08s ease-out;
+}
+
+/* Spectrum bar */
+.spectrum-bar {
+  transition: height 0.06s ease-out;
+  transform-origin: bottom;
+}
+
+/* Stereo indicator */
+.stereo-dot {
+  transition: all 0.05s ease-out;
+}
+
+/* Canvas fade-in */
+canvas {
+  display: block;
+}
